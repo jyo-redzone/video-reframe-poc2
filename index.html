@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Video reframing & cutting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/ffmpeg.min.js"></script>
+  <!-- bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <div id="top-bar">
+      <button id="btn-reset">Reset</button>
+
+      <button id="btn-record">
+        <i id="rec-icon" class="bi bi-record-btn"></i>
+      </button>
+      <span id="rec-timer" class="text-danger fw-bold d-none">00:00:00</span>
+
+      <label style="display: flex; align-items: center; gap: 4px; color: white;">
+        Overlay
+        <input type="checkbox" id="overlay-switch" checked />
+      </label>
+
+      <label style="display: flex; align-items: center; gap: 4px; color: white;">
+        Aspect Ratio
+        <select id="aspect-selector">
+          <option value="16:9">16 : 9</option>
+          <option value="4:3">4 : 3</option>
+          <option value="1:1">1 : 1</option>
+        </select>
+      </label>
+
+      <button id="btn-export">Export</button>
+
+      <span id="vid-meta" class="ms-3 small text-white-50">Src: — x — | View: — x — | 00:00:00</span>
+
+      <!-- shows “Original” or clip name -->
+      <span id="playing-mode" class="ms-auto small text-warning">Original</span>
+      <button id="btn-play-original" disabled>Show original</button>
+    </div>
+
+    <!-- Main Area -->
+    <div id="main-area">
+      <div id="left-panel">
+        <h6>Clip Metadata</h6>
+        <ul id="clip-list" class="list-group list-group-flush small"></ul>
+        <hr class="my-2" />
+        <div class="small fw-bold">Clip Operations</div>
+        <div id="clip-ops" class="small text-muted"></div>
+      </div>
+
+      <div id="video-wrapper">
+        <video id="video" playsinline></video>
+        <canvas id="overlay"></canvas>
+
+        <!-- new overlayed controls -->
+        <div
+          class="video-controls position-absolute top-0 start-0 w-100 p-2 bg-dark bg-opacity-50 d-flex align-items-center gap-2">
+          <input id="clip-progress" type="range" class="form-range mt-1 d-none" min="0" max="0" value="0" disabled />
+        </div>
+        <div
+          class="video-controls position-absolute bottom-0 start-0 w-100 p-2 bg-dark bg-opacity-50 d-flex align-items-center gap-2">
+          <button id="btn-toggle-play" class="btn btn-light btn-sm">
+            <i id="play-icon" class="bi bi-play-fill"></i>
+          </button>
+          <input id="seek" type="range" class="form-range flex-grow-1" min="0" value="0" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
