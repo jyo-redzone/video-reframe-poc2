@@ -29,7 +29,7 @@ const els = {
 };
 
 //const HLS_URL = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
-const HLS_URL = 'http://localhost:8000/stream.m3u8';
+const HLS_URL = 'https://jyo-redzone.github.io/video-reframe-poc2/video/stream.m3u8';
 
 initHls(HLS_URL);
 
